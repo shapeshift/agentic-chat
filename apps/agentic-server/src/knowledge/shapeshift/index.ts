@@ -719,7 +719,7 @@ The ShapeShift DAO controls a significant treasury:
 
 - **Governance:** snapshot.box/#/s:shapeshiftdao.eth
 - **Forum:** forum.shapeshift.com
-- **Discord:** discord.gg/shapeshift
+- **Discord:** discord.gg/XT464CmK8Q
 - **X (Twitter):** x.com/shapeshift
 
 ## Listing FOX
