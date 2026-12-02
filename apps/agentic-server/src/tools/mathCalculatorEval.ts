@@ -8,7 +8,7 @@ export const MAX_EXPRESSION_LENGTH = 1000
 const ALLOWED_CHARACTERS = /^[0-9A-Za-z_\s.+\-*/^%(),?:<>!]*$/
 
 const DANGEROUS_PATTERNS = [
-  /\^[^)]*\d{4,}/, // Exponentials with huge exponents (e.g., 10^10000)
+  /\^\s*\(?\s*\d{4,}/, // Exponent operand with 4+ digits (e.g., 10^10000)
   /\d{1000,}/, // Numbers with 1000+ consecutive digits
 ]
 

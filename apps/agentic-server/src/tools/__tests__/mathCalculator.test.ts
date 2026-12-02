@@ -53,6 +53,8 @@ describe('mathCalculator', () => {
     ['2 ^ 10', '1024'],
     ['-5 + 3', '-2'],
     ['1e18 / 1e9', '1000000000'],
+    ['10 ^ 18 / 1000', '1000000000000000'],
+    ['1.5 * 10^6 * 2500', '3750000000'],
     ['PI > 3 ? 1 : 0', '1'],
   ])('evaluates %s', async (expression, expected) => {
     const { result } = await calc(expression)
@@ -74,6 +76,10 @@ describe('mathCalculator', () => {
     ['a + 1', 'unknown variable'],
   ])('rejects %s (%s)', async expression => {
     expect(await errorOf(calc(expression))).toContain('Failed to evaluate')
+  })
+
+  test.each(['10 ^ 10000', '2 ^ (12345)'])('rejects large exponent %s', async expression => {
+    expect(await errorOf(calc(expression))).toContain('expensive')
   })
 
   test('rejects over-long expressions', async () => {
