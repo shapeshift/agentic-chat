@@ -1,7 +1,7 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
 import type { Asset } from '@shapeshiftoss/types'
-import { toBigInt } from '@shapeshiftoss/utils'
-import { encodeFunctionData, erc20Abi, getAddress } from 'viem'
+import { toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
+import { encodeFunctionData, erc20Abi } from 'viem'
 
 import type { TransactionData } from '../lib/schemas/swapSchemas'
 
@@ -19,7 +19,7 @@ export function buildApprovalTransaction(
   const data = encodeFunctionData({
     abi: erc20Abi,
     functionName: 'approve',
-    args: [getAddress(approvalTarget), toBigInt(sellAmountBaseUnit)],
+    args: [toChecksumAddress(approvalTarget), toBigInt(sellAmountBaseUnit)],
   })
 
   const tokenAddress = fromAssetId(sellAsset.assetId).assetReference

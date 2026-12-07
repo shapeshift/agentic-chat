@@ -1,6 +1,4 @@
-import { getViemClient } from '@shapeshiftoss/utils'
-
-import { toChecksumAddress } from '../../utils/addressValidation'
+import { getViemClient, toChecksumAddress } from '@shapeshiftoss/utils'
 
 import { COMPOSABLE_COW_ADDRESS } from './index'
 

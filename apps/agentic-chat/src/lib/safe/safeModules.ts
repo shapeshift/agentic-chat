@@ -1,5 +1,6 @@
 import Safe from '@safe-global/protocol-kit'
-import { createPublicClient, custom, domainSeparator, encodeFunctionData, getAddress } from 'viem'
+import { toChecksumAddress } from '@shapeshiftoss/utils'
+import { createPublicClient, custom, domainSeparator, encodeFunctionData } from 'viem'
 
 import { useSafeStore } from '@/stores/safeStore'
 
@@ -8,14 +9,14 @@ import { createSafeProvider } from './types'
 import type { SafeProvider } from './types'
 
 // ExtensibleFallbackHandler — required for ComposableCoW ERC-1271 verification
-// Same address across Ethereum, Gnosis, Arbitrum (checksummed)
-const EXTENSIBLE_FALLBACK_HANDLER = getAddress('0x2f55e8b20D0B9FEFA187AA7d00B6Cbe563605bF5')
+// Same address across Ethereum, Gnosis, Arbitrum
+const EXTENSIBLE_FALLBACK_HANDLER = '0x2f55e8b20D0B9FEFA187AA7d00B6Cbe563605bF5'
 
 // ComposableCoW — the contract that manages conditional orders (stop-loss, TWAP)
-const COMPOSABLE_COW_ADDRESS = getAddress('0xfdaFc9d1902f4e0b84f65f49f244b32b31013b74')
+const COMPOSABLE_COW_ADDRESS = '0xfdaFc9d1902f4e0b84f65F49f244b32b31013b74'
 
 // GPv2Settlement — CoW Protocol's settlement contract, used for EIP-712 domain
-const GPV2_SETTLEMENT_ADDRESS = getAddress('0x9008D19f58AAbD9eD0D60971565AA8510560ab41')
+const GPV2_SETTLEMENT_ADDRESS = '0x9008D19f58AAbD9eD0D60971565AA8510560ab41'
 
 // Safe's fallback handler is stored at a well-known storage slot (EIP-1967 style)
 const FALLBACK_HANDLER_SLOT = '0x6c9a6c4a39284e37ed1cf53d337577d14212a4870fb976a4366c693b939918d5' as const
@@ -81,10 +82,8 @@ export async function checkFallbackHandler(
     address: safeAddress as `0x${string}`,
     slot: FALLBACK_HANDLER_SLOT,
   })
-  const fallbackHandlerAddress = currentFallbackHandler
-    ? getAddress(`0x${currentFallbackHandler.slice(26)}`)
-    : getAddress('0x0000000000000000000000000000000000000000')
-  return fallbackHandlerAddress === EXTENSIBLE_FALLBACK_HANDLER
+  if (!currentFallbackHandler) return false
+  return toChecksumAddress(`0x${currentFallbackHandler.slice(26)}`) === EXTENSIBLE_FALLBACK_HANDLER
 }
 
 export async function checkDomainVerifier(
@@ -99,7 +98,7 @@ export async function checkDomainVerifier(
     functionName: 'domainVerifiers',
     args: [safeAddress as `0x${string}`, gpv2DomainSep],
   })
-  return getAddress(currentVerifier) === COMPOSABLE_COW_ADDRESS
+  return toChecksumAddress(currentVerifier) === COMPOSABLE_COW_ADDRESS
 }
 
 export async function enableComposableCowModules(

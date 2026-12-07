@@ -1,3 +1,4 @@
+import { isValidAddress, isValidEvmAddress } from '@shapeshiftoss/address-validation'
 import {
   arbitrumChainId,
   avalancheChainId,
@@ -17,17 +18,14 @@ import type { ServerEnv } from '../lib/requestBudget'
 import { getConnectedNetworks, getPortfolioData } from '../tools/portfolio'
 import type { WalletContext } from '../utils/walletContextSimple'
 
-const portfolioRequestSchema = z
+export const portfolioRequestSchema = z
   .object({
     includeFailures: z.boolean().optional(),
     networks: z.array(z.enum(EVM_SOLANA_NETWORKS)).max(9).optional(),
-    evmAddress: z
-      .string()
-      .regex(/^0x[0-9a-fA-F]{40}$/)
-      .optional(),
+    evmAddress: z.string().refine(isValidEvmAddress, 'Invalid EVM address').optional(),
     solanaAddress: z
       .string()
-      .regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/)
+      .refine(address => isValidAddress(solanaChainId, address), 'Invalid Solana address')
       .optional(),
   })
   .refine(data => data.evmAddress || data.solanaAddress, {

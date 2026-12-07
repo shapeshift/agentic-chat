@@ -23,6 +23,7 @@
     "update-oracles": "bun scripts/updateChainlinkFeeds.ts"
   },
   "dependencies": {
+    "@shapeshiftoss/address-validation": "^1.1.0",
     "@shapeshiftoss/agentic-server": "workspace:^",
     "@shapeshiftoss/caip": "workspace:^",
     "@shapeshiftoss/types": "workspace:^",

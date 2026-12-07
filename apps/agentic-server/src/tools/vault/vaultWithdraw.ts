@@ -1,6 +1,6 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
-import { fromBaseUnit, toBigInt, toBaseUnit } from '@shapeshiftoss/utils'
-import { encodeFunctionData, erc20Abi, getAddress } from 'viem'
+import { fromBaseUnit, toBaseUnit, toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
+import { encodeFunctionData, erc20Abi } from 'viem'
 import { z } from 'zod'
 
 import { cowSupportedNetworkSchema, NETWORK_TO_CHAIN_ID } from '../../lib/cow/types'
@@ -97,7 +97,7 @@ export async function executeVaultWithdraw(
 
   if (isNative) {
     safeTransaction = {
-      to: getAddress(toAddress),
+      to: toChecksumAddress(toAddress),
       data: '0x',
       value: amountBaseUnit,
     }
@@ -106,11 +106,11 @@ export async function executeVaultWithdraw(
     const data = encodeFunctionData({
       abi: erc20Abi,
       functionName: 'transfer',
-      args: [getAddress(toAddress), toBigInt(amountBaseUnit)],
+      args: [toChecksumAddress(toAddress), toBigInt(amountBaseUnit)],
     })
 
     safeTransaction = {
-      to: getAddress(tokenAddress),
+      to: toChecksumAddress(tokenAddress),
       data,
       value: '0',
     }

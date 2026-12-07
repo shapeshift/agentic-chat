@@ -1,6 +1,6 @@
 import { CHAIN_NAMESPACE, fromChainId } from '@shapeshiftoss/caip'
+import { toChecksumAddress } from '@shapeshiftoss/utils'
 import { getPublicClient, getWalletClient } from '@wagmi/core'
-import { getAddress } from 'viem'
 import type { Hex } from 'viem'
 
 import { chainIdToChain } from '@/lib/chains'
@@ -35,8 +35,8 @@ export async function sendEvmTransaction(params: TransactionParams): Promise<str
     const publicClient = getPublicClient(wagmiConfig, { chainId })
     if (!publicClient) throw new Error('Public client not found for the specified chain')
 
-    const account = getAddress(params.from)
-    const to = getAddress(params.to)
+    const account = toChecksumAddress(params.from)
+    const to = toChecksumAddress(params.to)
     const value = BigInt(params.value)
     const data = params.data as Hex
     let gas = params.gasLimit ? BigInt(params.gasLimit) : undefined
@@ -45,8 +45,8 @@ export async function sendEvmTransaction(params: TransactionParams): Promise<str
     try {
       const { simulateEvmTransaction } = await import('./simulation')
       const estimatedGas = await simulateEvmTransaction(publicClient, {
-        account: account as Hex,
-        to: to as Hex,
+        account,
+        to,
         value,
         data,
       })

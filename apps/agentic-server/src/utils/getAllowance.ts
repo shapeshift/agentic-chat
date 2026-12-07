@@ -1,7 +1,7 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
 import { asset as zAsset } from '@shapeshiftoss/types'
-import { fromBaseUnit, getFeeAssetIdByChainId, getViemClient, toBigInt } from '@shapeshiftoss/utils'
-import { erc20Abi, getAddress } from 'viem'
+import { fromBaseUnit, getFeeAssetIdByChainId, getViemClient, toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
+import { erc20Abi } from 'viem'
 import z from 'zod'
 
 import { isSolanaChain } from './chains/helpers'
@@ -44,10 +44,10 @@ export const getAllowance = async ({
   const client = getViemClient(asset.chainId)
 
   const allowance = await client.readContract({
-    address: getAddress(fromAssetId(asset.assetId).assetReference),
+    address: toChecksumAddress(fromAssetId(asset.assetId).assetReference),
     abi: erc20Abi,
     functionName: 'allowance',
-    args: [getAddress(from), getAddress(spender)],
+    args: [toChecksumAddress(from), toChecksumAddress(spender)],
   })
 
   return {

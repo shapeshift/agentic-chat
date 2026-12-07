@@ -1,11 +1,10 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
 import type { Asset } from '@shapeshiftoss/types'
-import { fromBaseUnit, toBigInt } from '@shapeshiftoss/utils'
+import { fromBaseUnit, toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
 import { encodeFunctionData, erc20Abi } from 'viem'
 
 import type { TransactionData } from '../lib/schemas/swapSchemas'
 
-import { toChecksumAddress } from './addressValidation'
 import { getBalance } from './balanceHelpers'
 import { getCommittedAmountForToken } from './committedBalances'
 import { createTransaction } from './transactionHelpers'

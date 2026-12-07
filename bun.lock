@@ -5,6 +5,7 @@
     "": {
       "name": "@shapeshiftoss/agentic",
       "dependencies": {
+        "@shapeshiftoss/address-validation": "^1.1.0",
         "@shapeshiftoss/agentic-server": "workspace:^",
         "@shapeshiftoss/caip": "workspace:^",
         "@shapeshiftoss/types": "workspace:^",
@@ -730,6 +731,8 @@
     "@sentry/core": ["@sentry/core@10.27.0", "", {}, "sha512-Zc68kdH7tWTDtDbV1zWIbo3Jv0fHAU2NsF5aD2qamypKgfSIMSbWVxd22qZyDBkaX8gWIPm/0Sgx6aRXRBXrYQ=="],
 
     "@sentry/react": ["@sentry/react@10.27.0", "", { "dependencies": { "@sentry/browser": "10.27.0", "@sentry/core": "10.27.0", "hoist-non-react-statics": "^3.3.2" }, "peerDependencies": { "react": "^16.14.0 || 17.x || 18.x || 19.x" } }, "sha512-xoIRBlO1IhLX/O9aQgVYW1F3Qhw8TdkOiZjh6mrPsnCpBLufsQ4aS1nDQi9miZuWeslW0s2zNy0ACBpICZR/sw=="],
+
+    "@shapeshiftoss/address-validation": ["@shapeshiftoss/address-validation@1.1.0", "", { "dependencies": { "@noble/hashes": "^1.8.0", "@scure/base": "^1.2.6" } }, "sha512-22kUgtn2096H9zV0oIGWfE9xL5k3LjiZcKbVhFZGqAlOCSbaGnepCKG+GJlr5i0PwxQ3weFirGXHJC3rP35oDw=="],
 
     "@shapeshiftoss/agentic-chat": ["@shapeshiftoss/agentic-chat@workspace:apps/agentic-chat"],
 
