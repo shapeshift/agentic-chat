@@ -35,7 +35,7 @@ export const getRelayRate = async ({
   try {
     const { data } = await withRetry(() =>
       axios.post<RelayQuote>(
-        'https://api.relay.link/quote',
+        'https://api.relay.link/quote/v3',
         {
           user: sellAddress,
           recipient: buyAddress,
@@ -69,7 +69,7 @@ export const getRelayRate = async ({
     if (swapSteps.length === 0) throw new Error('No swap execution steps found in Relay quote')
     if (swapSteps.length > 1) throw new Error('Multi-hop not supported for Relay')
 
-    const txData = swapSteps[0]?.items?.[0]?.data
+    const txData = swapSteps[0]?.data
     if (!txData) throw new Error('No transaction data found in Relay quote')
 
     const { chainNamespace } = fromChainId(sellAsset.chainId)
@@ -90,8 +90,8 @@ export const getRelayRate = async ({
           to: '',
           value: '0',
         },
-        networkFeeCryptoPrecision: data.fees.gas.amountFormatted,
-        networkFeeUsd: data.fees.gas.amountUsd,
+        networkFeeCryptoPrecision: data.originGas?.amountFormatted,
+        networkFeeUsd: data.originGas?.amountUsd ?? undefined,
       }
     }
 
@@ -118,8 +118,8 @@ export const getRelayRate = async ({
           value: evmTxData.value,
           ...(evmTxData.gas && { gasLimit: Number(evmTxData.gas) }),
         },
-        networkFeeCryptoPrecision: data.fees.gas.amountFormatted,
-        networkFeeUsd: data.fees.gas.amountUsd,
+        networkFeeCryptoPrecision: data.originGas?.amountFormatted,
+        networkFeeUsd: data.originGas?.amountUsd ?? undefined,
       }
     }
 
