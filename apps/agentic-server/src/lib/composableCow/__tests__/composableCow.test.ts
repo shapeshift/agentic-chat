@@ -1,9 +1,10 @@
+import { toChecksumAddress } from '@shapeshiftoss/utils'
 import { describe, expect, test } from 'bun:test'
 import { encodeAbiParameters, keccak256, parseAbiParameters } from 'viem'
 
-import { toChecksumAddress } from '../../../utils/addressValidation'
 import {
   COMPOSABLE_COW_ADDRESS,
+  COW_NATIVE_ASSET_MARKER,
   COW_SETTLEMENT_ADDRESS,
   COW_VAULT_RELAYER_ADDRESS,
   CURRENT_BLOCK_TIMESTAMP_FACTORY,
@@ -201,12 +202,14 @@ describe('composableCow', () => {
 
   describe('exported constants', () => {
     test('all address constants should be valid checksummed addresses', () => {
-      const addresses = [
+      const addresses: string[] = [
         COMPOSABLE_COW_ADDRESS,
         STOP_LOSS_HANDLER_ADDRESS,
         TWAP_HANDLER_ADDRESS,
         COW_SETTLEMENT_ADDRESS,
         COW_VAULT_RELAYER_ADDRESS,
+        CURRENT_BLOCK_TIMESTAMP_FACTORY,
+        COW_NATIVE_ASSET_MARKER,
       ]
 
       for (const address of addresses) {

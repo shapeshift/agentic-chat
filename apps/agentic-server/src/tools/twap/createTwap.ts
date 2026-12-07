@@ -1,4 +1,4 @@
-import { toBigInt, toBaseUnit } from '@shapeshiftoss/utils'
+import { toBaseUnit, toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
 import BigNumber from 'bignumber.js'
 import { z } from 'zod'
 
@@ -18,7 +18,6 @@ import type { ConditionalOrderParams } from '../../lib/composableCow'
 import { cowSupportedNetworkSchema, NETWORK_TO_CHAIN_ID } from '../../lib/cow/types'
 import type { TransactionData } from '../../lib/schemas/swapSchemas'
 import { getAllowance } from '../../utils'
-import { toChecksumAddress } from '../../utils/addressValidation'
 import { buildApprovalTransaction } from '../../utils/approvalHelpers'
 import { isNativeToken, resolveAsset } from '../../utils/assetHelpers'
 import { calculateSafeVaultDeposit } from '../../utils/safeVaultDeposit'

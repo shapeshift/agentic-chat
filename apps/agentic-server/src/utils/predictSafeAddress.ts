@@ -1,9 +1,7 @@
 import Safe from '@safe-global/protocol-kit'
 import type { Eip1193Provider } from '@safe-global/protocol-kit'
-import { getViemClient } from '@shapeshiftoss/utils'
+import { getViemClient, toChecksumAddress } from '@shapeshiftoss/utils'
 import { keccak256, encodePacked } from 'viem'
-
-import { toChecksumAddress } from './addressValidation'
 
 // Pinned so SDK default changes can't silently break existing Safe addresses
 const SAFE_VERSION = '1.3.0'

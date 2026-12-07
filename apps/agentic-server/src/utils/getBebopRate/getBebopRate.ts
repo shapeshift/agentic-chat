@@ -10,10 +10,9 @@ import {
   fromAssetId,
 } from '@shapeshiftoss/caip'
 import type { Asset, GetRateInput, GetRateOutput } from '@shapeshiftoss/types'
-import { getFeeAssetIdByChainId, fromBaseUnit, toBaseUnit } from '@shapeshiftoss/utils'
+import { fromBaseUnit, getFeeAssetIdByChainId, toBaseUnit, toChecksumAddress } from '@shapeshiftoss/utils'
 import axios from 'axios'
 import type { Address } from 'viem'
-import { getAddress } from 'viem'
 
 import { DEFAULT_FEE_BPS } from '../../lib/fees/constants'
 import { withRetry } from '../retry'
@@ -37,7 +36,7 @@ const bebopChainsMap: Record<ChainId, string> = {
 }
 
 const getBebopAssetAddress = (asset: Asset): Address => {
-  return getAddress(
+  return toChecksumAddress(
     asset.assetId === getFeeAssetIdByChainId(asset.chainId)
       ? BEBOP_ETH_MARKER
       : fromAssetId(asset.assetId).assetReference

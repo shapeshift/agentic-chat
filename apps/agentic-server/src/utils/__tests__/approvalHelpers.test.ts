@@ -1,5 +1,6 @@
+import { toChecksumAddress } from '@shapeshiftoss/utils'
 import { describe, expect, test } from 'bun:test'
-import { decodeFunctionData, erc20Abi, getAddress } from 'viem'
+import { decodeFunctionData, erc20Abi } from 'viem'
 
 import { buildApprovalTransaction } from '../approvalHelpers'
 
@@ -67,7 +68,7 @@ describe('buildApprovalTransaction', () => {
 
     const decoded = decodeFunctionData({ abi: erc20Abi, data: result!.data as `0x${string}` })
     expect(decoded.functionName).toBe('approve')
-    expect(decoded.args[0]).toBe(getAddress(APPROVAL_TARGET))
+    expect(decoded.args[0]).toBe(toChecksumAddress(APPROVAL_TARGET))
     expect(decoded.args[1]).toBe(1000000000000000000n)
   })
 

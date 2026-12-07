@@ -1,6 +1,6 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
 import type { Asset } from '@shapeshiftoss/types'
-import { toBigInt, toBaseUnit } from '@shapeshiftoss/utils'
+import { toBaseUnit, toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
 import {
   createAssociatedTokenAccountInstruction,
   createTransferCheckedInstruction,
@@ -10,7 +10,7 @@ import {
   TOKEN_PROGRAM_ID,
 } from '@solana/spl-token'
 import { Connection, PublicKey, SystemProgram } from '@solana/web3.js'
-import { encodeFunctionData, erc20Abi, getAddress } from 'viem'
+import { encodeFunctionData, erc20Abi } from 'viem'
 
 import type { TransactionData } from '../lib/schemas/swapSchemas'
 
@@ -38,8 +38,8 @@ export function buildEvmNativeTransfer(asset: Asset, from: string, to: string, a
   return createTransaction({
     chainId: asset.chainId,
     data: '0x',
-    from: getAddress(from),
-    to: getAddress(to),
+    from: toChecksumAddress(from),
+    to: toChecksumAddress(to),
     value,
     gasLimit: '21000',
   })
@@ -51,14 +51,14 @@ export function buildEvmTokenTransfer(asset: Asset, from: string, to: string, am
   const data = encodeFunctionData({
     abi: erc20Abi,
     functionName: 'transfer',
-    args: [getAddress(to), toBigInt(toBaseUnit(amount, asset.precision))],
+    args: [toChecksumAddress(to), toBigInt(toBaseUnit(amount, asset.precision))],
   })
 
   return createTransaction({
     chainId: asset.chainId,
     data,
-    from: getAddress(from),
-    to: getAddress(tokenAddress),
+    from: toChecksumAddress(from),
+    to: toChecksumAddress(tokenAddress),
     value: '0',
     gasLimit: '65000',
   })

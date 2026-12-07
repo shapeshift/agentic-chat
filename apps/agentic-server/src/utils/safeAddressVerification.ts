@@ -1,6 +1,5 @@
-import { getViemClient } from '@shapeshiftoss/utils'
+import { getViemClient, toChecksumAddress } from '@shapeshiftoss/utils'
 
-import { toChecksumAddress } from './addressValidation'
 import { predictSafeAddress } from './predictSafeAddress'
 
 const SAFE_GET_OWNERS_ABI = [
@@ -16,11 +15,12 @@ const SAFE_GET_OWNERS_ABI = [
 export async function verifySafeOwnership(safeAddress: string, expectedOwner: string, chainId: number): Promise<void> {
   const caipChainId = `eip155:${chainId}`
   const client = getViemClient(caipChainId)
+  const checksummedSafeAddress = toChecksumAddress(safeAddress)
 
-  const code = await client.getCode({ address: toChecksumAddress(safeAddress) })
+  const code = await client.getCode({ address: checksummedSafeAddress })
   if (!code || code === '0x') {
     const predicted = await predictSafeAddress(expectedOwner, chainId)
-    if (toChecksumAddress(predicted) !== toChecksumAddress(safeAddress)) {
+    if (toChecksumAddress(predicted) !== checksummedSafeAddress) {
       throw new Error(
         `Safe address ${safeAddress} does not match the predicted address for wallet ${expectedOwner}. ` +
           'This may indicate a tampered request.'
@@ -30,7 +30,7 @@ export async function verifySafeOwnership(safeAddress: string, expectedOwner: st
   }
 
   const owners = await client.readContract({
-    address: toChecksumAddress(safeAddress),
+    address: checksummedSafeAddress,
     abi: SAFE_GET_OWNERS_ABI,
     functionName: 'getOwners',
   })

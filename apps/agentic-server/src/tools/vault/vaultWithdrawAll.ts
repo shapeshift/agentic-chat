@@ -1,6 +1,13 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
-import { AssetService, fromBaseUnit, getFeeAssetIdByChainId, toBigInt, toBaseUnit } from '@shapeshiftoss/utils'
-import { encodeFunctionData, erc20Abi, getAddress } from 'viem'
+import {
+  AssetService,
+  fromBaseUnit,
+  getFeeAssetIdByChainId,
+  toBaseUnit,
+  toBigInt,
+  toChecksumAddress,
+} from '@shapeshiftoss/utils'
+import { encodeFunctionData, erc20Abi } from 'viem'
 import { z } from 'zod'
 
 import { NETWORK_TO_CHAIN_ID } from '../../lib/cow/types'
@@ -54,7 +61,7 @@ function buildTransferTransaction(
 
   if (isNative) {
     return {
-      to: getAddress(toAddress),
+      to: toChecksumAddress(toAddress),
       data: '0x',
       value: toBaseUnit(balance.cryptoAmount, precision),
     }
@@ -66,11 +73,11 @@ function buildTransferTransaction(
   const data = encodeFunctionData({
     abi: erc20Abi,
     functionName: 'transfer',
-    args: [getAddress(toAddress), toBigInt(amountBaseUnit)],
+    args: [toChecksumAddress(toAddress), toBigInt(amountBaseUnit)],
   })
 
   return {
-    to: getAddress(tokenAddress),
+    to: toChecksumAddress(tokenAddress),
     data,
     value: '0',
   }

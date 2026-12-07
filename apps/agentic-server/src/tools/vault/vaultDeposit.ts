@@ -1,7 +1,7 @@
 import { fromAssetId } from '@shapeshiftoss/caip'
 import type { Asset } from '@shapeshiftoss/types'
-import { toBigInt, toBaseUnit } from '@shapeshiftoss/utils'
-import { encodeFunctionData, erc20Abi, getAddress } from 'viem'
+import { toBaseUnit, toBigInt, toChecksumAddress } from '@shapeshiftoss/utils'
+import { encodeFunctionData, erc20Abi } from 'viem'
 import { z } from 'zod'
 
 import { cowSupportedNetworkSchema, NETWORK_TO_CHAIN_ID } from '../../lib/cow/types'
@@ -41,8 +41,8 @@ function buildDepositTx(
     return createTransaction({
       chainId: asset.chainId,
       data: '0x',
-      from: getAddress(fromAddress),
-      to: getAddress(safeAddress),
+      from: toChecksumAddress(fromAddress),
+      to: toChecksumAddress(safeAddress),
       value: toBaseUnit(amount, asset.precision),
     })
   }
@@ -51,14 +51,14 @@ function buildDepositTx(
   const data = encodeFunctionData({
     abi: erc20Abi,
     functionName: 'transfer',
-    args: [getAddress(safeAddress), toBigInt(toBaseUnit(amount, asset.precision))],
+    args: [toChecksumAddress(safeAddress), toBigInt(toBaseUnit(amount, asset.precision))],
   })
 
   return createTransaction({
     chainId: asset.chainId,
     data,
-    from: getAddress(fromAddress),
-    to: getAddress(tokenAddress),
+    from: toChecksumAddress(fromAddress),
+    to: toChecksumAddress(tokenAddress),
     value: '0',
   })
 }
