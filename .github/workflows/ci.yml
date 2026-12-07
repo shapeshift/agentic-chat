@@ -32,17 +32,17 @@ jobs:
       - run: bun run build
       - name: Create Sentry release and upload source maps
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        shell: bash
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: shapeshift-dao
           SENTRY_PROJECT: agent
         run: |
-          curl -sL https://sentry.io/get-cli/ | bash
-          VERSION=$(sentry-cli releases propose-version)
-          sentry-cli releases new "$VERSION"
-          sentry-cli releases set-commits "$VERSION" --auto --ignore-missing
-          sentry-cli sourcemaps upload --release="$VERSION" apps/agentic-chat/dist
-          sentry-cli releases finalize "$VERSION"
+          VERSION=$(bunx sentry-cli releases propose-version)
+          bunx sentry-cli releases new "$VERSION"
+          bunx sentry-cli releases set-commits "$VERSION" --auto --ignore-missing
+          bunx sentry-cli sourcemaps upload --release="$VERSION" apps/agentic-chat/dist
+          bunx sentry-cli releases finalize "$VERSION"
 
       - run: bun run type-check
       - run: bun run lint
