@@ -15,14 +15,8 @@ type RelayCurrencyData = {
   currency: RelayToken
   amount: string
   amountFormatted: string
-  amountUsd: string
+  amountUsd: string | null
   minimumAmount: string
-}
-
-type RelayFees = {
-  gas: RelayCurrencyData
-  relayer: RelayCurrencyData
-  app: RelayCurrencyData
 }
 
 type QuoteDetails = {
@@ -39,7 +33,7 @@ type QuoteDetails = {
   timeEstimate: number
 }
 
-type RelayQuoteEvmItemData = {
+type RelayEvmStepData = {
   to?: string
   data?: string
   value?: string
@@ -56,19 +50,16 @@ export type RelaySolanaInstruction = {
   programId: string
 }
 
-type RelayQuoteSolanaItemData = {
+type RelaySolanaStepData = {
   instructions: RelaySolanaInstruction[]
   addressLookupTableAddresses: string[]
 }
 
-type RelayQuoteItem = {
-  data?: RelayQuoteEvmItemData | RelayQuoteSolanaItemData
-}
+type RelayStepData = RelayEvmStepData | RelaySolanaStepData
 
 type RelayQuoteStep = {
   id: string
-  requestId: string
-  items?: RelayQuoteItem[]
+  data?: RelayStepData
 }
 
 export type RelayFetchQuoteParams = {
@@ -88,7 +79,8 @@ export type RelayFetchQuoteParams = {
 }
 
 export type RelayQuote = {
-  fees: RelayFees
+  requestId: string
+  originGas?: RelayCurrencyData
   details: QuoteDetails
   steps: RelayQuoteStep[]
 }
