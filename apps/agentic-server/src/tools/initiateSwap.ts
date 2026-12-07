@@ -9,10 +9,9 @@ import { getAssetPrices } from '../lib/asset/prices'
 import { assetInputSchema } from '../lib/schemas/swapSchemas'
 import type { AssetInput, swapPreparationSchema } from '../lib/schemas/swapSchemas'
 import { getAllowance } from '../utils'
-import { validateAddress } from '../utils/addressValidation'
 import { resolveAsset } from '../utils/assetHelpers'
 import { validateSufficientBalance } from '../utils/balanceHelpers'
-import { isEvmChain } from '../utils/chains/helpers'
+import { assertValidAddress, isEvmChain } from '../utils/chains/helpers'
 import { getBebopRate } from '../utils/getBebopRate'
 import { getRelayRate } from '../utils/getRelayRate'
 import { networkToFeeSymbol } from '../utils/networkHelpers'
@@ -223,8 +222,8 @@ async function executeSwapInternal({
   const sellAddress = getAddressForChain(walletContext, sellAsset.chainId)
   const buyAddress = getAddressForChain(walletContext, buyAsset.chainId)
 
-  validateAddress(sellAddress, sellAsset.chainId)
-  validateAddress(buyAddress, buyAsset.chainId)
+  assertValidAddress(sellAddress, sellAsset.chainId)
+  assertValidAddress(buyAddress, buyAsset.chainId)
 
   return prepareSwap(sellAsset, buyAsset, sellAmountCrypto, sellAddress, buyAddress)
 }
@@ -391,8 +390,8 @@ export async function refreshSwap(input: z.infer<typeof refreshSwapSchema>): Pro
   const prices = await getAssetPrices([sellAsset.assetId, buyAsset.assetId])
   sellAsset.price = prices[0]?.price ?? '0'
   buyAsset.price = prices[1]?.price ?? '0'
-  validateAddress(input.sellAccount, sellAsset.chainId)
-  validateAddress(input.buyAccount, buyAsset.chainId)
+  assertValidAddress(input.sellAccount, sellAsset.chainId)
+  assertValidAddress(input.buyAccount, buyAsset.chainId)
   if (
     sellAsset.chainId === buyAsset.chainId &&
     (isEvmChain(sellAsset.chainId)

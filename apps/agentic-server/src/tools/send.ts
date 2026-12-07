@@ -3,10 +3,9 @@ import type { Asset } from '@shapeshiftoss/types'
 import type { SendInput, SendOutput, SendSummary } from '../lib/schemas/sendSchemas'
 import { sendSchema } from '../lib/schemas/sendSchemas'
 import type { TransactionData } from '../lib/schemas/swapSchemas'
-import { validateAddress } from '../utils/addressValidation'
 import { isNativeToken, resolveAsset } from '../utils/assetHelpers'
 import { getBalance, validateSufficientBalance } from '../utils/balanceHelpers'
-import { isEvmChain, isSolanaChain } from '../utils/chains/helpers'
+import { assertValidAddress, isEvmChain, isSolanaChain } from '../utils/chains/helpers'
 import { calculateMaxSendAmount, formatEstimatedFee } from '../utils/feeEstimation'
 import { networkToFeeSymbol } from '../utils/networkHelpers'
 import { buildEvmNativeTransfer, buildEvmTokenTransfer, buildSolanaTransfer } from '../utils/transactionHelpers'
@@ -29,7 +28,7 @@ export async function executeSend(input: SendInput, walletContext?: WalletContex
   const from = getAddressForChain(walletContext, asset.chainId)
 
   // 3. Validate recipient address
-  validateAddress(input.recipient, asset.chainId)
+  assertValidAddress(input.recipient, asset.chainId)
 
   // 4. Get balance and calculate send amount (handle "max")
   const balance = await getBalance(from, asset)

@@ -6,7 +6,7 @@ import axios from 'axios'
 import { z } from 'zod'
 
 import { getRequestSignal } from '../lib/requestContext'
-import { validateAddress } from '../utils/addressValidation'
+import { assertValidAddress } from '../utils/chains/helpers'
 
 export const getAccountSchema = z.object({
   address: z
@@ -29,7 +29,7 @@ export async function executeGetAccount(input: GetAccountInput): Promise<GetAcco
   const { address: account, network } = input
   const chainId = networkToChainIdMap[network]
 
-  validateAddress(account, chainId)
+  assertValidAddress(account, chainId)
 
   const feeAssetId = getFeeAssetIdByChainId(chainId)
 
