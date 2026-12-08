@@ -61,7 +61,6 @@ node_modules/.vite
 # System Files
 .DS_Store
 Thumbs.db
-.vercel
 
 # Playwright MCP
 .playwright-mcp
