@@ -47,6 +47,7 @@ vite.config.*.timestamp*
 vitest.config.*.timestamp*
 test-output
 .env.local
+apps/agentic-server/.env
 .eslintcache
 *.db*
 .mastra
@@ -61,7 +62,6 @@ node_modules/.vite
 # System Files
 .DS_Store
 Thumbs.db
-.vercel
 
 # Playwright MCP
 .playwright-mcp

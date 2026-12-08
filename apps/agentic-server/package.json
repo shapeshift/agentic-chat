@@ -15,7 +15,7 @@
     "clean": "rm -rf dist",
     "build": "tsup",
     "build:tsc": "tsup && tsc --emitDeclarationOnly",
-    "dev": "bun --env-file=../../.env.local --watch src/server.ts",
+    "dev": "bun --env-file=.env --watch src/server.ts",
     "start": "bun dist/server.js",
     "type-check": "tsc --noEmit"
   },

@@ -24,7 +24,10 @@ export default [
     languageOptions: {
       parser: typescriptParser,
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ['.railway/*.ts'],
+          defaultProject: 'tsconfig.node.json',
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
