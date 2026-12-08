@@ -9,9 +9,7 @@
   - `BEBOP_API_KEY` - Required for Bebop swap quotes
   - `RELAY_API_KEY` - Server-side key for authenticated Relay quotes, including cross-chain swaps
   - `COINGECKO_API_KEY` - Required for price data
-- Create `apps/agentic-chat/.env.local` for frontend overrides:
-  - `VITE_DYNAMIC_ENVIRONMENT_ID` - Your Dynamic environment ID for wallet connection
-  - `VITE_ENABLE_ANALYTICS=true` - Optional, enables Mixpanel analytics on local builds
+- Optionally set `VITE_ENABLE_ANALYTICS=true` in `apps/agentic-chat/.env.local` to enable Mixpanel analytics on local builds
 - Run `bun dev` to run the client and server
 - Go to `http://localhost:4200`
 
