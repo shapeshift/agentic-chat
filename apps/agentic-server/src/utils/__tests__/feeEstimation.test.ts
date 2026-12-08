@@ -1,4 +1,4 @@
-// Run with: bun test --env-file=.env.local <this file>
+// Run with: bun test --env-file=apps/agentic-server/.env <this file>
 // VITE_SOLANA_RPC_URL is required at module load time by feeEstimation.ts
 import { describe, expect, test } from 'bun:test'
 

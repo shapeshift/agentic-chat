@@ -6,16 +6,7 @@ const deployBranches: Record<string, string> = {
   production: 'main',
 }
 
-const sharedWatchPatterns = [
-  'packages/**',
-  '.nvmrc',
-  'package.json',
-  'bun.lock',
-  'tsconfig.json',
-  'tsconfig.base.json',
-  '.env',
-  '.env.production',
-]
+const sharedWatchPatterns = ['packages/**', '.nvmrc', 'package.json', 'bun.lock', 'tsconfig.json', 'tsconfig.base.json']
 
 export default defineRailway(ctx => {
   const environment = ctx.environment ?? ''
@@ -33,7 +24,7 @@ export default defineRailway(ctx => {
       watchPatterns: ['apps/agentic-server/**', ...sharedWatchPatterns],
     },
     deploy: {
-      startCommand: 'bun --env-file=.env --env-file=.env.production apps/agentic-server/dist/server.js',
+      startCommand: 'bun apps/agentic-server/dist/server.js',
       healthcheckPath: '/health',
       healthcheckTimeout: 100,
       restartPolicyType: 'ON_FAILURE',

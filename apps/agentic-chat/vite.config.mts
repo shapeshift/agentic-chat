@@ -9,7 +9,6 @@ export default defineConfig(() => ({
   optimizeDeps: {
     include: ['three'],
   },
-  envDir: resolve(__dirname, '../..'),
   cacheDir: resolve(__dirname, '../../node_modules/.vite/agentic-chat'),
   define: {
     global: 'globalThis',
