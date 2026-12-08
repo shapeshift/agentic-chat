@@ -2,8 +2,8 @@ import { defineRailway, github, project, service } from 'railway/iac'
 
 export const partial = 'agentic-chat'
 
-const deployBranches: Record<string, string> = {
-  production: 'main',
+const deployTargets: Record<string, { branch: string; mode: string }> = {
+  production: { branch: 'main', mode: 'production' },
 }
 
 const sharedWatchPatterns = ['packages/**', '.nvmrc', 'package.json', 'bun.lock', 'tsconfig.json', 'tsconfig.base.json']
@@ -11,9 +11,10 @@ const sharedWatchPatterns = ['packages/**', '.nvmrc', 'package.json', 'bun.lock'
 export default defineRailway(ctx => {
   const environment = ctx.environment ?? ''
 
-  const branch = deployBranches[environment]
-  if (!branch) throw new Error(`No agentic-chat deploy target for Railway environment "${environment}"`)
+  const target = deployTargets[environment]
+  if (!target) throw new Error(`No agentic-chat deploy target for Railway environment "${environment}"`)
 
+  const { branch, mode } = target
   const source = github('shapeshift/agentic-chat', { branch, checkSuites: true })
 
   const server = service('agentic-server', {
@@ -36,7 +37,7 @@ export default defineRailway(ctx => {
     source,
     build: {
       builder: 'RAILPACK',
-      buildCommand: 'bun run build:chat',
+      buildCommand: `bun run build:chat -- --mode ${mode}`,
       watchPatterns: ['apps/agentic-chat/**', 'apps/agentic-server/**', ...sharedWatchPatterns],
     },
     deploy: {
