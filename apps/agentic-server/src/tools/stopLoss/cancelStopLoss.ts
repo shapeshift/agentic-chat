@@ -5,7 +5,7 @@ import type { WalletContext } from '../../utils/walletContextSimple'
 import { executeCancelConditionalOrder } from '../conditional/cancelConditionalOrder'
 import type { CancelConditionalOrderOutput } from '../conditional/cancelConditionalOrder'
 
-export const cancelStopLossSchema = z.object({
+const cancelStopLossSchema = z.object({
   orderHash: z
     .string()
     .regex(/^0x[0-9a-fA-F]{64}$/, 'Must be a valid bytes32 hex string (0x + 64 hex chars)')

@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { getTopGainersLosers } from '../lib/asset/coingecko'
 import type { TrimmedGainerLoserCoin } from '../lib/asset/coingecko/types'
 
-export const getTopGainersLosersSchema = z.object({
+const getTopGainersLosersSchema = z.object({
   duration: z
     .enum(['1h', '24h', '7d', '14d', '30d'])
     .optional()

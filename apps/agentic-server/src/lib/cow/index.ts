@@ -17,7 +17,7 @@ import type {
 import { getCowApiUrl, getCowExplorerUrl, isCowSupportedChain } from './types'
 
 // CoW Protocol settlement contract addresses (for EIP-712 domain verification)
-export const COW_SETTLEMENT_CONTRACT: Record<number, string> = {
+const COW_SETTLEMENT_CONTRACT: Record<number, string> = {
   1: '0x9008D19f58AAbD9eD0D60971565AA8510560ab41',
   100: '0x9008D19f58AAbD9eD0D60971565AA8510560ab41',
   42161: '0x9008D19f58AAbD9eD0D60971565AA8510560ab41',
@@ -113,55 +113,6 @@ export function prepareCowLimitOrder(params: CreateCowOrderParams): CreateCowOrd
 }
 
 /**
- * Submit a signed order to CoW Protocol orderbook.
- * Note: Currently the client handles submission directly via useLimitOrderExecution.
- * This function is available for future server-side submission workflows.
- */
-export async function submitCowOrder(
-  chainId: number,
-  order: CowOrderQuote,
-  signature: string,
-  signingScheme: 'eip712' | 'ethsign' = 'eip712'
-): Promise<string> {
-  const apiUrl = getCowApiUrl(chainId)
-
-  const orderPayload = {
-    sellToken: order.sellToken,
-    buyToken: order.buyToken,
-    receiver: order.receiver,
-    sellAmount: order.sellAmount,
-    buyAmount: order.buyAmount,
-    validTo: order.validTo,
-    appData: order.appData,
-    feeAmount: order.feeAmount,
-    kind: order.kind,
-    partiallyFillable: order.partiallyFillable,
-    sellTokenBalance: 'erc20',
-    buyTokenBalance: 'erc20',
-    signingScheme,
-    signature,
-    from: order.receiver, // owner of the order
-  }
-
-  const response = await fetch(`${apiUrl}/api/v1/orders`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(orderPayload),
-  })
-
-  if (!response.ok) {
-    const errorText = await response.text()
-    throw new Error(`Failed to submit order to CoW: ${errorText}`)
-  }
-
-  // Response is the order UID as a string
-  const orderId = await response.text()
-  return orderId.replace(/"/g, '') // Remove quotes if present
-}
-
-/**
  * Get orders for a user address from CoW Protocol.
  */
 export async function getCowOrders(
@@ -226,34 +177,6 @@ export function prepareCowOrderCancellation(
     message: {
       orderUids: [orderId],
     },
-  }
-}
-
-/**
- * Submit order cancellation to CoW Protocol.
- */
-export async function cancelCowOrder(
-  orderId: string,
-  chainId: number,
-  signature: string,
-  signingScheme: 'eip712' | 'ethsign' = 'eip712'
-): Promise<void> {
-  const apiUrl = getCowApiUrl(chainId)
-
-  const response = await fetch(`${apiUrl}/api/v1/orders/${orderId}`, {
-    method: 'DELETE',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      signature,
-      signingScheme,
-    }),
-  })
-
-  if (!response.ok) {
-    const errorText = await response.text()
-    throw new Error(`Failed to cancel order: ${errorText}`)
   }
 }
 

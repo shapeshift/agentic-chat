@@ -16,7 +16,7 @@ export interface BudgetStore {
 }
 
 // KEYS: active leases, then per-principal minute/hour/day counters, then the global day counter.
-export const admissionScript = `
+const admissionScript = `
 local now = tonumber(redis.call('TIME')[1])
 redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', now)
 if redis.call('ZCARD', KEYS[1]) >= 50 then return 0 end

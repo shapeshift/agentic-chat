@@ -4,7 +4,7 @@ import type { ActiveOrderSummary } from '../../../utils/walletContextSimple'
 export const NOW_SECONDS = 1700000000
 export const PAST_VALID_TO = NOW_SECONDS - 3600
 export const FUTURE_VALID_TO = NOW_SECONDS + 3600
-export const ORDER_CREATED_MS = (NOW_SECONDS - 7200) * 1000
+const ORDER_CREATED_MS = (NOW_SECONDS - 7200) * 1000
 
 export const SELL_TOKEN = '0xaaaa000000000000000000000000000000000001'
 export const BUY_TOKEN = '0xbbbb000000000000000000000000000000000002'

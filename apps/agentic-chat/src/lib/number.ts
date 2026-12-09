@@ -3,7 +3,6 @@ import type BigNumber from 'bignumber.js'
 import { bnOrZero } from './bignumber'
 
 export { formatCryptoAmount } from '@shapeshiftoss/utils'
-export type { FormatCryptoAmountOptions } from '@shapeshiftoss/utils'
 
 export const getFiatNumberFractionDigits = (num: number): number => {
   if (num >= 1 || 0.000001 > num) return 0

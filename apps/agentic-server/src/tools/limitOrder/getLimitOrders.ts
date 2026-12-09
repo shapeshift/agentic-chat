@@ -8,7 +8,7 @@ import { getCowExplorerUrl, COW_SUPPORTED_CHAINS, NETWORK_TO_CHAIN_ID, CHAIN_ID_
 import { getAddressForChain } from '../../utils/walletContextSimple'
 import type { WalletContext } from '../../utils/walletContextSimple'
 
-export const getLimitOrdersSchema = z.object({
+const getLimitOrdersSchema = z.object({
   status: z
     .enum(['open', 'fulfilled', 'cancelled', 'expired', 'all'])
     .optional()

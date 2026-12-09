@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { getTrendingSearch } from '../lib/asset/coingecko'
 import type { TrendingCoinItem, TrimmedTrendingCoin } from '../lib/asset/coingecko/types'
 
-export const getTrendingTokensSchema = z.object({
+const getTrendingTokensSchema = z.object({
   limit: z.number().min(1).max(15).optional().describe('Number of trending tokens to return (default: 5, max: 15)'),
 })
 

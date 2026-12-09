@@ -74,7 +74,7 @@ export type TrendingSearchResponse = {
 }
 
 // Top gainers/losers endpoint types
-export type GainerLoserCoin = {
+type GainerLoserCoin = {
   id: string
   symbol: string
   name: string
@@ -95,13 +95,6 @@ export type TopGainersLosersResponse = {
 }
 
 // Trending pools endpoint types
-export type TrendingPoolToken = {
-  address: string
-  name: string
-  symbol: string
-  image_url?: string
-}
-
 export type TrendingPoolData = {
   id: string
   type: string

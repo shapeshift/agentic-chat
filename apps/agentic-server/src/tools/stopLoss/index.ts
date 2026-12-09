@@ -1,7 +1,6 @@
 export {
   createStopLossTool,
   executeCreateStopLoss,
-  createStopLossSchema,
   type CreateStopLossInput,
   type CreateStopLossOutput,
   type StopLossSummary,
@@ -10,7 +9,6 @@ export {
 export {
   getStopLossOrdersTool,
   executeGetStopLossOrders,
-  getStopLossOrdersSchema,
   type GetStopLossOrdersInput,
   type GetStopLossOrdersOutput,
 } from './getStopLossOrders'
@@ -18,7 +16,6 @@ export {
 export {
   cancelStopLossTool,
   executeCancelStopLoss,
-  cancelStopLossSchema,
   type CancelStopLossInput,
   type CancelStopLossOutput,
 } from './cancelStopLoss'

@@ -11,7 +11,7 @@ import type { WalletContext } from '../utils/walletContextSimple'
 
 import { executeGetAccount } from './getAccount'
 
-export const portfolioSchema = z.object({
+const portfolioSchema = z.object({
   networks: z
     .array(z.enum(EVM_SOLANA_NETWORKS))
     .optional()
@@ -41,7 +41,7 @@ export type PortfolioDataFull = {
   }>
 }
 
-export type PortfolioTotals = {
+type PortfolioTotals = {
   overall: string
   byNetwork: Record<EvmSolanaNetwork, string>
 }

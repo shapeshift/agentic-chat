@@ -35,7 +35,7 @@ interface UseLimitOrderExecutionResult {
   trackingUrl?: string
 }
 
-export async function submitSignedOrder(
+async function submitSignedOrder(
   chainId: number,
   orderParams: CreateLimitOrderOutput['orderParams'],
   signingData: CreateLimitOrderOutput['signingData'],

@@ -1060,5 +1060,3 @@ For mobile app support, users can reach out through:
 - Forum at forum.shapeshift.com
 - In-app support options`,
 } as const
-
-export type KnowledgeCategory = keyof typeof shapeshiftKnowledge

@@ -17,10 +17,10 @@ export function assertQuoteFresh(quote: SwapQuote): void {
 
 // Quotes move on every refresh; only ask again when the user is meaningfully worse off.
 // Swap quotes carry no slippage setting, so the output tolerance is a fixed 0.5%.
-export const BUY_AMOUNT_DROP_TOLERANCE = 0.005
-export const NETWORK_FEE_RISE_TOLERANCE = 0.25
+const BUY_AMOUNT_DROP_TOLERANCE = 0.005
+const NETWORK_FEE_RISE_TOLERANCE = 0.25
 // Fee rises at or below this many USD never prompt, so cent-level L2 gas noise is ignored.
-export const NETWORK_FEE_RISE_USD_FLOOR = 0.5
+const NETWORK_FEE_RISE_USD_FLOOR = 0.5
 
 // Missing or malformed values count as worse, so an unreadable quote still asks.
 function decimal(value: string | undefined) {
@@ -76,7 +76,7 @@ export function assertSwapWallet(quote: SwapQuote, wallet: { evmAddress?: string
   }
 }
 
-export function assertSameSwap(original: SwapQuote, next: SwapQuote): void {
+function assertSameSwap(original: SwapQuote, next: SwapQuote): void {
   const a = original.swapData
   const b = next.swapData
   if (

@@ -11,7 +11,7 @@ export const sendSchema = z.object({
 })
 
 // Send summary schema for user-facing information
-export const sendSummarySchema = z.object({
+const sendSummarySchema = z.object({
   asset: z.string(),
   symbol: z.string(),
   amount: z.string(),
@@ -26,7 +26,7 @@ export const sendSummarySchema = z.object({
 })
 
 // Send data schema for internal use
-export const sendDataSchema = z.object({
+const sendDataSchema = z.object({
   assetId: z.string(),
   from: z.string(),
   to: z.string(),
@@ -45,5 +45,4 @@ export const sendOutputSchema = z.object({
 // Export type definitions
 export type SendInput = z.infer<typeof sendSchema>
 export type SendSummary = z.infer<typeof sendSummarySchema>
-export type SendData = z.infer<typeof sendDataSchema>
 export type SendOutput = z.infer<typeof sendOutputSchema>

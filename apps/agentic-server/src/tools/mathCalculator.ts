@@ -58,7 +58,7 @@ export function evaluateInWorker(
   })
 }
 
-export const mathCalculatorInput = z.object({
+const mathCalculatorInput = z.object({
   expression: z
     .string()
     .describe(

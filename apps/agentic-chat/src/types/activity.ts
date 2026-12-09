@@ -51,17 +51,17 @@ export interface LimitOrderActivityDetails {
   trackingUrl: string
 }
 
-export type SwapActivityItem = BaseActivityItem & {
+type SwapActivityItem = BaseActivityItem & {
   type: 'swap'
   details: SwapActivityDetails
 }
 
-export type SendActivityItem = BaseActivityItem & {
+type SendActivityItem = BaseActivityItem & {
   type: 'send'
   details: SendActivityDetails
 }
 
-export type LimitOrderActivityItem = Omit<BaseActivityItem, 'txHash'> & {
+type LimitOrderActivityItem = Omit<BaseActivityItem, 'txHash'> & {
   type: 'limit_order'
   orderId: string
   details: LimitOrderActivityDetails

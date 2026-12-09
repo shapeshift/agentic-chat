@@ -31,7 +31,7 @@ interface UseCancelLimitOrderExecutionResult {
   trackingUrl?: string
 }
 
-export async function submitCancellation(chainId: number, orderUids: string[], signature: string): Promise<void> {
+async function submitCancellation(chainId: number, orderUids: string[], signature: string): Promise<void> {
   const apiUrl = getCowApiUrl(chainId)
 
   const response = await fetch(`${apiUrl}/api/v1/orders`, {

@@ -3,7 +3,7 @@ import type { z } from 'zod'
 import type { getAllowanceOutput } from '../utils'
 import { getAllowance, getAllowanceInput } from '../utils'
 
-export const getAllowanceSchema = getAllowanceInput
+const getAllowanceSchema = getAllowanceInput
 export type GetAllowanceInput = z.infer<typeof getAllowanceInput>
 export type GetAllowanceOutput = typeof getAllowanceOutput
 

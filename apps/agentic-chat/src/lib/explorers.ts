@@ -15,11 +15,6 @@ export function getExplorerUrl(network: string, txid: string): string {
   return `${base}/tx/${txid}`
 }
 
-export function getExplorerAddressUrl(network: string, address: string): string {
-  const base = EXPLORER_BASE[network] ?? EXPLORER_BASE.ethereum
-  return `${base}/address/${address}`
-}
-
 const SAFE_APP_PREFIX: Record<string, string> = {
   ethereum: 'eth',
   arbitrum: 'arb1',

@@ -4,7 +4,7 @@ import z from 'zod'
 import { DIMENSIONS, DIRECTIONS, METRICS, SUMMABLE_METRICS, TIME_UNITS } from './aggregations/fieldTypes'
 import { SORT_FIELDS, SORT_ORDERS } from './query/sort'
 
-export const evmTokenTransferSchema = z.object({
+const evmTokenTransferSchema = z.object({
   contract: z.string(),
   decimals: z
     .number()
@@ -19,7 +19,7 @@ export const evmTokenTransferSchema = z.object({
   value: z.string(),
 })
 
-export const solanaTokenTransferSchema = z.object({
+const solanaTokenTransferSchema = z.object({
   fromUserAccount: z.string().optional(),
   toUserAccount: z.string().optional(),
   fromTokenAccount: z.string().optional(),
@@ -35,7 +35,7 @@ export const solanaTokenTransferSchema = z.object({
     .optional(),
 })
 
-export const solanaNativeTransferSchema = z.object({
+const solanaNativeTransferSchema = z.object({
   fromUserAccount: z.string(),
   toUserAccount: z.string(),
   amount: z.number(),
@@ -81,7 +81,7 @@ export const solanaTxSchema = z.object({
   type: z.string().optional(),
 })
 
-export const transactionFilterParams = {
+const transactionFilterParams = {
   types: z
     .array(z.enum(TRANSACTION_TYPES))
     .optional()
@@ -93,7 +93,7 @@ export const transactionFilterParams = {
   dateTo: z.number().optional().describe('Filter transactions until this Unix timestamp (inclusive)'),
 }
 
-export const parsedTransactionSchema = z.object({
+const parsedTransactionSchema = z.object({
   txid: z.string(),
   timestamp: z.number(),
   blockHeight: z.number(),

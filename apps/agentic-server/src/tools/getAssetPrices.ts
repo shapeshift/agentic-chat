@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { getAssetPrices as getAssetPricesLib } from '../lib/asset/prices'
 import type { AssetWithPrice } from '../lib/asset/prices'
 
-export const getAssetPricesSchema = z.object({
+const getAssetPricesSchema = z.object({
   assets: z
     .array(
       z.object({

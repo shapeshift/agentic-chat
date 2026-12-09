@@ -16,7 +16,7 @@ import type { TransactionHistoryToolInput, TransactionHistoryToolOutput } from '
 import { transactionHistoryToolInput } from '../lib/transactionHistory/schemas'
 import type { WalletContext } from '../utils/walletContextSimple'
 
-export const transactionHistorySchema = transactionHistoryToolInput
+const transactionHistorySchema = transactionHistoryToolInput
 
 export type TransactionHistoryInput = TransactionHistoryToolInput
 export type { TransactionHistoryToolOutput }

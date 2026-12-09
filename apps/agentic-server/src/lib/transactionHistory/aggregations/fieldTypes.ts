@@ -4,7 +4,6 @@ export type Metric = (typeof METRICS)[number]
 
 // Summable metrics - subset for sum/avg operations (timestamp/blockHeight don't make sense to sum)
 export const SUMMABLE_METRICS = ['usdValueSent', 'usdValueReceived', 'usdFee'] as const
-export type SummableMetric = (typeof SUMMABLE_METRICS)[number]
 
 // Dimensions - categorical fields that can be grouped by
 export const DIMENSIONS = ['type', 'status'] as const

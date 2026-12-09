@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import type { WalletContext } from '../utils/walletContextSimple'
 
-export const checkWalletCapabilitiesSchema = z.object({})
+const checkWalletCapabilitiesSchema = z.object({})
 
 export type CheckWalletCapabilitiesInput = z.infer<typeof checkWalletCapabilitiesSchema>
 

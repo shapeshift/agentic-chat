@@ -21,7 +21,7 @@ export type AssetWithMarketData = Asset & {
   description?: string | null
 }
 
-export const getAssetsSchema = z.object({
+const getAssetsSchema = z.object({
   searchTerm: z.string().optional().describe('Search by name or symbol'),
   assetId: z.string().optional().describe('Exact CAIP-19 assetId'),
   contractAddress: z.string().optional().describe('Contract address'),

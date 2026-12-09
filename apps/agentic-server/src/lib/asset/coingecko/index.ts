@@ -1,6 +1,5 @@
 export {
   getMarketData,
-  getMarketChartRange,
   getSimplePrices,
   getTrendingSearch,
   getTopGainersLosers,
@@ -8,18 +7,3 @@ export {
   getCategories,
   getNewCoins,
 } from './api'
-export type {
-  CoinResponse,
-  MarketChartRangeResponse,
-  SimplePriceResult,
-  TrendingSearchResponse,
-  TopGainersLosersResponse,
-  TrendingPoolsResponse,
-  CategoriesResponse,
-  NewCoinsResponse,
-  CategoryData,
-  NewCoinData,
-  TrendingCoinItem,
-  TrendingPoolData,
-  TrendingPoolIncluded,
-} from './types'

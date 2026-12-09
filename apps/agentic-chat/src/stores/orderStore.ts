@@ -19,7 +19,7 @@ export interface OrderRecord {
   numParts?: number
 }
 
-export interface ActiveOrderSummary {
+interface ActiveOrderSummary {
   orderHash: string
   chainId: number
   sellTokenAddress: string
