@@ -7,8 +7,11 @@ on:
   pull_request:
 
 permissions:
-  actions: read
   contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   main:
@@ -16,23 +19,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # full history lets the Sentry release attach commits
           fetch-depth: 0
 
-      - uses: oven-sh/setup-bun@v1
+      - uses: actions/setup-node@v4
         with:
-          bun-version: 1.4.4
+          node-version-file: .nvmrc
 
-      - uses: actions/cache@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          path: .eslintcache
-          key: eslint-${{ hashFiles('eslint.config.ts') }}
-          restore-keys: eslint-
+          bun-version-file: package.json
 
       - run: bun install --frozen-lockfile
-      - run: bun run build
       - run: bun run type-check
       - run: bun run lint
       - run: bun run test
+      - run: bun run build
 
       - name: Create Sentry release and upload source maps
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
