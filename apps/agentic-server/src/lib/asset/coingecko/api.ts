@@ -52,7 +52,7 @@ export async function getMarketChartRange(
   return data
 }
 
-export async function getBulkPrices(coinGeckoIds: string[]): Promise<SimplePriceData> {
+async function getBulkPrices(coinGeckoIds: string[]): Promise<SimplePriceData> {
   if (coinGeckoIds.length === 0) return {}
 
   const { data } = await client.get<SimplePriceData>('/simple/price', {

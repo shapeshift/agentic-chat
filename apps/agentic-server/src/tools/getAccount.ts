@@ -8,7 +8,7 @@ import { z } from 'zod'
 import { getRequestSignal } from '../lib/requestContext'
 import { assertValidAddress } from '../utils/chains/helpers'
 
-export const getAccountSchema = z.object({
+const getAccountSchema = z.object({
   address: z
     .string()
     .describe(

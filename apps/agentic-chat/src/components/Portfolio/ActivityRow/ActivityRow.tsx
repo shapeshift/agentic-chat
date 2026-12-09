@@ -1,4 +1,5 @@
-import { formatDistanceToNow } from 'date-fns'
+import dayjs from 'dayjs'
+import relativeTime from 'dayjs/plugin/relativeTime'
 import { ArrowRightLeft, Send, Timer } from 'lucide-react'
 
 import { DrawerListItem } from '@/components/ui/DrawerListItem'
@@ -12,6 +13,8 @@ import type { ActivityItem } from '@/types/activity'
 import { LimitOrderDetails } from './components/LimitOrderDetails'
 import { SendDetails } from './components/SendDetails'
 import { SwapDetails } from './components/SwapDetails'
+
+dayjs.extend(relativeTime)
 
 type ActivityRowProps = {
   activity: ActivityItem
@@ -76,9 +79,7 @@ export function ActivityRow({ activity }: ActivityRowProps) {
 
       <div className="flex-1 min-w-0">
         <div className="font-medium text-sm text-foreground truncate">{formatActivityTitle(activity)}</div>
-        <div className="text-xs text-muted-foreground">
-          {formatDistanceToNow(activity.timestamp, { addSuffix: true })}
-        </div>
+        <div className="text-xs text-muted-foreground">{dayjs(activity.timestamp).fromNow()}</div>
       </div>
     </DrawerListItem>
   )

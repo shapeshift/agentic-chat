@@ -30,7 +30,7 @@ function formatPrice(price: number): string {
   return price.toPrecision(4)
 }
 
-export const createStopLossSchema = z.object({
+const createStopLossSchema = z.object({
   sellAsset: z
     .string()
     .describe(

@@ -176,6 +176,32 @@ describe('executeGetHistoricalPrices', () => {
     expect(err.error).toContain('startDate must be before endDate')
   })
 
+  test.each([
+    ['2024-02-30', undefined, 'Invalid startDate'],
+    ['not a date', undefined, 'Invalid startDate'],
+    ['2024-01-01', '2024-13-01', 'Invalid endDate'],
+  ])('rejects impossible dates (%s, %s)', async (startDate, endDate, message) => {
+    const result = await executeGetHistoricalPrices({
+      assets: [{ searchTerm: 'ETH' }],
+      startDate,
+      endDate,
+      dataPoints: 2,
+    })
+
+    expect(result.results).toEqual([{ error: expect.stringContaining(message) }])
+  })
+
+  test('accepts ISO timestamps with a time and zone', async () => {
+    const result = await executeGetHistoricalPrices({
+      assets: [{ searchTerm: 'ETH' }],
+      startDate: '2024-01-01T23:00:00Z',
+      endDate: '2024-06-15T23:00:00Z',
+      dataPoints: 2,
+    })
+
+    expect(result.results.every(r => !('error' in r) || !r.error.startsWith('Invalid'))).toBe(true)
+  })
+
   test('handles missing assetId and searchTerm', async () => {
     const result = await executeGetHistoricalPrices({
       assets: [{}],

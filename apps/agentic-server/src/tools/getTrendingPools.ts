@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { getTrendingPools } from '../lib/asset/coingecko'
 import type { TrendingPoolData, TrendingPoolIncluded, TrimmedTrendingPool } from '../lib/asset/coingecko/types'
 
-export const getTrendingPoolsSchema = z.object({
+const getTrendingPoolsSchema = z.object({
   duration: z
     .enum(['5m', '1h', '6h', '24h'])
     .optional()

@@ -1,39 +1,21 @@
 {
   "name": "@shapeshiftoss/agentic-server",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
+  "exports": "./src/index.ts",
   "scripts": {
-    "clean": "rm -rf dist",
-    "build": "tsup",
-    "build:tsc": "tsup && tsc --emitDeclarationOnly",
+    "build": "rm -rf dist && bun build src/server.ts src/tools/mathCalculatorWorker.ts --target bun --outdir dist --entry-naming '[name].[ext]' --sourcemap=linked",
     "dev": "bun --env-file=.env --watch src/server.ts",
-    "start": "bun dist/server.js",
-    "type-check": "tsc --noEmit"
+    "start": "bun dist/server.js"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.41",
-    "@safe-global/protocol-kit": "^6.1.2",
     "@ai-sdk/openai-compatible": "^1.0.28",
     "@ai-sdk/provider": "^2.0.0",
     "@solana/spl-token": "^0.4.0",
-    "@solana/web3.js": "^1.95.2",
-    "ai": "^5.0.76",
     "axios": "^1.20.0",
     "expr-eval-fork": "^3.0.3",
-    "hono": "^4.13.13",
-    "zod": "*"
-  },
-  "devDependencies": {
-    "@types/bun": "^1.2.21",
-    "tsup": "^8.5.0"
+    "hono": "^4.13.13"
   }
 }

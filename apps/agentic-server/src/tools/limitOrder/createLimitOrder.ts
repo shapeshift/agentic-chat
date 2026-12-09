@@ -15,7 +15,7 @@ import { isNativeToken, resolveAsset } from '../../utils/assetHelpers'
 import { getAddressForChain } from '../../utils/walletContextSimple'
 import type { WalletContext } from '../../utils/walletContextSimple'
 
-export const createLimitOrderSchema = z.object({
+const createLimitOrderSchema = z.object({
   sellAsset: z.string().describe('Token symbol or name to sell (e.g., "USDC", "WETH")'),
   buyAsset: z.string().describe('Token symbol or name to buy (e.g., "USDC", "WETH")'),
   network: cowSupportedNetworkSchema.describe('Network for the limit order'),

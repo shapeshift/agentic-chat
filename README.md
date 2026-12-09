@@ -1,4 +1,4 @@
-# AgenticChat
+# ShapeShift Agentic Chat
 
 ## Getting started
 
@@ -18,7 +18,8 @@
 - `bun dev` - Run frontend and backend in development mode
 - `bun dev:frontend` - Run only the frontend
 - `bun dev:backend` - Run only the backend
-- `bun build` - Build all packages and apps
+- `bun run build` - Build the apps
 - `bun lint` - Run linter
 - `bun lint:fix` - Run linter with auto-fix
 - `bun type-check` - Run TypeScript type checking
+- `bun test` - Run tests

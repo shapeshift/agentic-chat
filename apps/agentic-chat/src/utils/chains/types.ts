@@ -9,9 +9,6 @@ export interface SolanaWalletSigner {
   signTransaction<T extends Transaction | VersionedTransaction>(transaction: T): Promise<T>
 }
 
-// Legacy alias for backward compatibility
-export type SolanaWalletProvider = SolanaWalletSigner
-
 export type TransactionParams = {
   chainId: ChainId
   data: string

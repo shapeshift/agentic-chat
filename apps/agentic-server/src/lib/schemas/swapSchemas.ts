@@ -21,7 +21,7 @@ export const assetInputSchema = z.object({
 })
 
 // Comprehensive swap data schema
-export const swapDataSchema = z.object({
+const swapDataSchema = z.object({
   sellAmountCryptoPrecision: z.string(),
   buyAmountCryptoPrecision: z.string(),
   sellAmountUsd: z.string().optional(),
@@ -34,7 +34,7 @@ export const swapDataSchema = z.object({
 })
 
 // Summary schema for user-facing swap information
-export const swapSummarySchema = z.object({
+const swapSummarySchema = z.object({
   sellAsset: z.object({
     symbol: z.string(),
     amount: z.string(),
@@ -75,6 +75,3 @@ export const swapPreparationSchema = z.object({
 // Export type definitions
 export type TransactionData = z.infer<typeof transactionSchema>
 export type AssetInput = z.infer<typeof assetInputSchema>
-export type SwapData = z.infer<typeof swapDataSchema>
-export type SwapSummary = z.infer<typeof swapSummarySchema>
-export type SwapPreparation = z.infer<typeof swapPreparationSchema>

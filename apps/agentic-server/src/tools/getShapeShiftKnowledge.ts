@@ -13,7 +13,7 @@ const CATEGORIES = [
   'mobile-app',
 ] as const
 
-export const getShapeShiftKnowledgeSchema = z.object({
+const getShapeShiftKnowledgeSchema = z.object({
   category: z
     .enum(['company', 'platform', 'swappers', 'chains', 'staking', 'fox-token', 'features', 'mobile-app', 'all'])
     .optional()
@@ -22,9 +22,9 @@ export const getShapeShiftKnowledgeSchema = z.object({
     ),
 })
 
-export type GetShapeShiftKnowledgeInput = z.infer<typeof getShapeShiftKnowledgeSchema>
+type GetShapeShiftKnowledgeInput = z.infer<typeof getShapeShiftKnowledgeSchema>
 
-export function executeGetShapeShiftKnowledge(input: GetShapeShiftKnowledgeInput): string {
+function executeGetShapeShiftKnowledge(input: GetShapeShiftKnowledgeInput): string {
   const { category } = input
   const selectedCategory = category || 'all'
 

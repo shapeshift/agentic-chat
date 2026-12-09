@@ -62,7 +62,7 @@ export interface VaultDepositMeta {
   networkName?: string
 }
 
-export interface VaultWithdrawMeta {
+interface VaultWithdrawMeta {
   txHash?: string
   networkName?: string
 }
@@ -79,9 +79,9 @@ export interface VaultWithdrawAllMeta {
   currentChainIndex?: number
 }
 
-export type NetworkSwitchPhase = 'idle' | 'switching' | 'success' | 'error'
+type NetworkSwitchPhase = 'idle' | 'switching' | 'success' | 'error'
 
-export interface NetworkSwitchMeta {
+interface NetworkSwitchMeta {
   network?: string
   phase: NetworkSwitchPhase
 }

@@ -292,7 +292,7 @@ async function prepareSwap(
   }
 }
 
-export const initiateSwapSchema = z.object({
+const initiateSwapSchema = z.object({
   sellAsset: assetInputSchema.describe('Asset to sell'),
   buyAsset: assetInputSchema.describe('Asset to buy'),
   sellAmount: z.string().describe('Amount to sell in crypto tokens, e.g. 1 for 1 ETH, 0.5 for 0.5 SOL'),
@@ -321,7 +321,7 @@ UI CARD DISPLAYS: sell/buy amounts, tokens, exchange rate, network fees, and pri
   execute: executeInitiateSwap,
 }
 
-export const initiateSwapUsdSchema = z.object({
+const initiateSwapUsdSchema = z.object({
   sellAsset: assetInputSchema.describe('Asset to sell'),
   buyAsset: assetInputSchema.describe('Asset to buy'),
   sellAmountUsd: z.string().describe('USD value to swap, e.g. "100" for $100 worth, "1.50" for $1.50 worth'),

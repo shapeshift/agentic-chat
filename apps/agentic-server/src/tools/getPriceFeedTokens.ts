@@ -5,19 +5,19 @@ import { NETWORK_TO_CHAIN_ID } from '../lib/cow/types'
 
 const networkEnum = ['ethereum', 'gnosis', 'arbitrum'] as const
 
-export const getPriceFeedTokensSchema = z.object({
+const getPriceFeedTokensSchema = z.object({
   network: z.enum(networkEnum).describe('Network to check for price feed support'),
 })
 
-export type GetPriceFeedTokensInput = z.infer<typeof getPriceFeedTokensSchema>
+type GetPriceFeedTokensInput = z.infer<typeof getPriceFeedTokensSchema>
 
-export type GetPriceFeedTokensOutput = {
+type GetPriceFeedTokensOutput = {
   network: string
   tokenCount: number
   tokens: string[]
 }
 
-export function executeGetPriceFeedTokens(input: GetPriceFeedTokensInput): GetPriceFeedTokensOutput {
+function executeGetPriceFeedTokens(input: GetPriceFeedTokensInput): GetPriceFeedTokensOutput {
   const chainId = NETWORK_TO_CHAIN_ID[input.network] as number
   const tokens = [...getSupportedOracleTokens(chainId)].sort((a, b) => a.localeCompare(b))
 

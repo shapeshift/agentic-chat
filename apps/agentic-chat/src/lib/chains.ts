@@ -89,13 +89,6 @@ export const SUPPORTED_EVM_CHAINS: ChainConfig[] = [
 
 export const SOLANA_CAIP_ID = 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp'
 
-export type SupportedChainId = (typeof SUPPORTED_EVM_CHAINS)[number]['chain']['id']
-
-export const SUPPORTED_CHAIN_IDS = SUPPORTED_EVM_CHAINS.map(c => c.chain.id) as [
-  SupportedChainId,
-  ...SupportedChainId[],
-]
-
 export const chainIdToChain: Record<number, Chain> = Object.fromEntries(
   SUPPORTED_EVM_CHAINS.map(c => [c.chain.id, c.chain])
 )

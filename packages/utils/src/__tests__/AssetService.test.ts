@@ -1,6 +1,7 @@
-import { describe, test, expect, beforeAll } from 'bun:test'
-import { AssetService } from '../AssetService'
 import type { Network } from '@shapeshiftoss/types'
+import { describe, test, expect, beforeAll } from 'bun:test'
+
+import { AssetService } from '../AssetService'
 
 describe('AssetService search scoring', () => {
   beforeAll(async () => {

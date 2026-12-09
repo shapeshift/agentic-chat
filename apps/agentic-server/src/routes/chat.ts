@@ -10,7 +10,7 @@ import {
   solanaChainId,
 } from '@shapeshiftoss/caip'
 import { convertToModelMessages, stepCountIs, streamText } from 'ai'
-import { format, getUnixTime } from 'date-fns'
+import dayjs from 'dayjs'
 import type { Context } from 'hono'
 import { z } from 'zod'
 
@@ -301,8 +301,8 @@ When users ask about non-crypto topics, acknowledge their question briefly, then
 </identity>
 
 <context>
-**Date:** ${format(new Date(), 'yyyy-MM-dd')} (${format(new Date(), 'EEEE, MMMM d, yyyy')})
-**Unix Timestamp:** ${getUnixTime(new Date())}
+**Date:** ${dayjs().format('YYYY-MM-DD')} (${dayjs().format('dddd, MMMM D, YYYY')})
+**Unix Timestamp:** ${dayjs().unix()}
 
 **Safe Wallet Status:**
 ${buildSafeStatusPrompt(safeDeploymentState)}

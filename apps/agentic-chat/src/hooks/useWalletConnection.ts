@@ -10,7 +10,7 @@ import { useApprovedChains } from './useApprovedChains'
 import type { SafeChainDeployment } from './useSafeAccount'
 import { useSafeAccount } from './useSafeAccount'
 
-export { filterEvmWallets, filterSolanaWallets, findEvmWallet, findSolanaWallet } from '@/lib/walletUtils'
+export { filterEvmWallets, filterSolanaWallets } from '@/lib/walletUtils'
 
 interface WalletConnectionResult {
   isConnected: boolean

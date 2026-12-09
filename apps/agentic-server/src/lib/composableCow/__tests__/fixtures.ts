@@ -11,7 +11,7 @@ export const ADDRESSES = {
   USDC_USD_ORACLE: '0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6',
 } as const
 
-export const APP_DATA = '0x0000000000000000000000000000000000000000000000000000000000000000' as const
+const APP_DATA = '0x0000000000000000000000000000000000000000000000000000000000000000' as const
 
 export const STOP_LOSS_FIXTURE: StopLossStaticData = {
   sellToken: ADDRESSES.WETH,
@@ -59,8 +59,4 @@ export const FUNCTION_SELECTORS = {
 
 export function createStopLossData(overrides: Partial<StopLossStaticData> = {}): StopLossStaticData {
   return { ...STOP_LOSS_FIXTURE, ...overrides }
-}
-
-export function createTwapData(overrides: Partial<TwapStaticData> = {}): TwapStaticData {
-  return { ...TWAP_FIXTURE, ...overrides }
 }

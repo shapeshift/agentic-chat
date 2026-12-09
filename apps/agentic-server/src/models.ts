@@ -3,12 +3,12 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import type { LanguageModelV2 } from '@ai-sdk/provider'
 
 // Anthropic provider (direct API)
-export const anthropic = createAnthropic({
+const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 })
 
 // Venice AI provider (OpenAI-compatible API)
-export const venice = createOpenAICompatible({
+const venice = createOpenAICompatible({
   name: 'venice',
   baseURL: 'https://api.venice.ai/api/v1',
   headers: {

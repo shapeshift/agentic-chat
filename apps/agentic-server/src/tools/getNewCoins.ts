@@ -1,12 +1,15 @@
 import { coingeckoToAssetIds } from '@shapeshiftoss/caip'
 import { AssetService } from '@shapeshiftoss/utils'
-import { formatDistanceToNow, fromUnixTime } from 'date-fns'
+import dayjs from 'dayjs'
+import relativeTime from 'dayjs/plugin/relativeTime'
 import { z } from 'zod'
 
 import { getNewCoins } from '../lib/asset/coingecko'
 import type { NewCoinData, TrimmedNewCoin } from '../lib/asset/coingecko/types'
 
-export const getNewCoinsSchema = z.object({
+dayjs.extend(relativeTime)
+
+const getNewCoinsSchema = z.object({
   limit: z.number().min(1).max(20).optional().describe('Number of new coins to return (default: 5, max: 20)'),
 })
 
@@ -27,7 +30,7 @@ export async function executeGetNewCoins(input: GetNewCoinsInput): Promise<GetNe
       name: coin.name,
       symbol: coin.symbol,
       activatedAt: coin.activated_at,
-      activatedAtFormatted: formatDistanceToNow(fromUnixTime(coin.activated_at), { addSuffix: true }),
+      activatedAtFormatted: dayjs.unix(coin.activated_at).fromNow(),
       icon: assetIds[0] ? AssetService.getInstance().getAsset(assetIds[0])?.icon : undefined,
       assetId: assetIds[0],
     }

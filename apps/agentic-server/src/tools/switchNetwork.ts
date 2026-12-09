@@ -1,7 +1,7 @@
 import { NETWORKS } from '@shapeshiftoss/types'
 import { z } from 'zod'
 
-export const switchNetworkSchema = z.object({
+const switchNetworkSchema = z.object({
   network: z.enum(NETWORKS).describe('Network name to switch to'),
 })
 

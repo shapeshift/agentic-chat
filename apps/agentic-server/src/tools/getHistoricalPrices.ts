@@ -1,5 +1,5 @@
 import { NETWORKS } from '@shapeshiftoss/types'
-import { getUnixTime, parseISO } from 'date-fns'
+import dayjs from 'dayjs'
 import { z } from 'zod'
 
 import { getMarketChartRange } from '../lib/asset/coingecko/api'
@@ -51,10 +51,23 @@ export type GetHistoricalPricesOutput = {
   results: (AssetPriceResult | AssetPriceError)[]
 }
 
-export async function executeGetHistoricalPrices(input: GetHistoricalPricesInput): Promise<GetHistoricalPricesOutput> {
-  const startUnix = getUnixTime(parseISO(input.startDate))
-  const endUnix = input.endDate ? getUnixTime(parseISO(input.endDate)) : Math.floor(Date.now() / 1000)
+function toUnix(value: string): number | undefined {
+  const date = dayjs(value)
+  const day = /^\d{4}-\d{2}-\d{2}/.exec(value)?.[0]
+  const rolledOver = day !== undefined && dayjs(day).format('YYYY-MM-DD') !== day
+  return date.isValid() && !rolledOver ? date.unix() : undefined
+}
 
+export async function executeGetHistoricalPrices(input: GetHistoricalPricesInput): Promise<GetHistoricalPricesOutput> {
+  const startUnix = toUnix(input.startDate)
+  const endUnix = input.endDate ? toUnix(input.endDate) : dayjs().unix()
+
+  if (startUnix === undefined) {
+    return { results: [{ error: `Invalid startDate: ${input.startDate}` }] }
+  }
+  if (endUnix === undefined) {
+    return { results: [{ error: `Invalid endDate: ${input.endDate}` }] }
+  }
   if (startUnix >= endUnix) {
     return { results: [{ error: 'startDate must be before endDate' }] }
   }

@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { getCategories } from '../lib/asset/coingecko'
 import type { CategoryData, TrimmedCategory } from '../lib/asset/coingecko/types'
 
-export const getCategoriesSchema = z.object({
+const getCategoriesSchema = z.object({
   sortBy: z
     .enum(['market_cap', 'market_cap_change_24h'])
     .optional()

@@ -10,10 +10,10 @@ export const SORT_FIELDS = [
   'usdValueReceived',
   'usdFee',
 ] as const
-export type SortField = (typeof SORT_FIELDS)[number]
+type SortField = (typeof SORT_FIELDS)[number]
 
 export const SORT_ORDERS = ['asc', 'desc'] as const
-export type SortOrder = (typeof SORT_ORDERS)[number]
+type SortOrder = (typeof SORT_ORDERS)[number]
 
 export interface SortOptions {
   field?: SortField

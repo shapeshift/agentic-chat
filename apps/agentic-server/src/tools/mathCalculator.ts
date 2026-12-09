@@ -6,7 +6,7 @@ import type { MathWorkerRequest, MathWorkerResponse } from './mathCalculatorWork
 const EVALUATION_TIMEOUT_MS = 2000
 const MAX_CONCURRENT_EVALUATIONS = 16
 
-// Source runs (bun test / dev) load the .ts worker; the tsup build emits dist/mathCalculatorWorker.js
+// Source runs (bun test / dev) load the .ts worker; the build emits dist/mathCalculatorWorker.js
 const WORKER_URL = new URL(
   import.meta.url.endsWith('.ts') ? './mathCalculatorWorker.ts' : './mathCalculatorWorker.js',
   import.meta.url
@@ -58,7 +58,7 @@ export function evaluateInWorker(
   })
 }
 
-export const mathCalculatorInput = z.object({
+const mathCalculatorInput = z.object({
   expression: z
     .string()
     .describe(

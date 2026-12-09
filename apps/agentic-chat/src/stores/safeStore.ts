@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
-export interface SafeChainState {
+interface SafeChainState {
   safeAddress: string
   isDeployed: boolean
   modulesEnabled: boolean

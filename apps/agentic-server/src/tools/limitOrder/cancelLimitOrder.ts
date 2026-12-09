@@ -6,7 +6,7 @@ import { getCowExplorerUrl, NETWORK_TO_CHAIN_ID, CHAIN_ID_TO_NETWORK } from '../
 import { getAddressForChain } from '../../utils/walletContextSimple'
 import type { WalletContext } from '../../utils/walletContextSimple'
 
-export const cancelLimitOrderSchema = z.object({
+const cancelLimitOrderSchema = z.object({
   orderId: z.string().describe('The order ID (UID) to cancel. Get this from getLimitOrders.'),
   network: z
     .enum(['ethereum', 'gnosis', 'arbitrum'])

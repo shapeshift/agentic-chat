@@ -72,7 +72,7 @@ const idbStorage: StateStorage = {
   },
 }
 
-export const STORE_VERSION = 4
+const STORE_VERSION = 4
 export const MAX_MESSAGES_PER_CONVERSATION = 500
 
 type ChatMessage = ReturnType<typeof useChat>['messages'][number]

@@ -7,7 +7,7 @@ import { NETWORK_TO_CHAIN_ID } from '../../lib/cow/types'
 import { getSafeAddressForChain } from '../../utils/walletContextSimple'
 import type { ActiveOrderSummary, WalletContext } from '../../utils/walletContextSimple'
 
-export const getStopLossOrdersSchema = z.object({
+const getStopLossOrdersSchema = z.object({
   status: z
     .enum(['open', 'fulfilled', 'cancelled', 'expired', 'all'])
     .optional()
