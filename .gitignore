@@ -1,71 +1,40 @@
-# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# no zero installs
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/sdks
-!.yarn/versions
-
-# compiled output
-dist
-*.tsbuildinfo
-
 # dependencies
 node_modules
 
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+# other package managers (bun.lock is the only lockfile)
+yarn.lock
+.yarn/
+.yarnrc.yml
+.pnp.*
+yarn-error.log
+package-lock.json
+npm-shrinkwrap.json
+pnpm-lock.yaml
+bun.lockb
 
-# IDE - VSCode
+# build output
+dist
+vite.config.*.timestamp*
+
+# local env
+.env*.local
+apps/agentic-server/.env
+
+# caches
+.eslintcache
+**/.vite
+/coverage
+
+# editors
+/.idea
 .vscode/*
 !.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
+.cursor/
 
-# IDE - Cursor
-.cursor/*
-
-# misc
-/.sass-cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
-vite.config.*.timestamp*
-vitest.config.*.timestamp*
-test-output
-.env.local
-apps/agentic-server/.env
-.eslintcache
-*.db*
-.mastra
-
-# NX cache
-.nx/
-
-# Vite cache
-node_modules/.vite
-**/.vite
-
-# System Files
-.DS_Store
-Thumbs.db
-
-# Playwright MCP
+# tooling
 .playwright-mcp
 
-# Nx — local machine cache (agents/CI should never commit these)
-.nx/cache
-.nx/workspace-data
+# system files
+.DS_Store
+Thumbs.db
