@@ -1,5 +1,5 @@
 import { NETWORKS } from '@shapeshiftoss/types'
-import { getUnixTime, parseISO } from 'date-fns'
+import dayjs from 'dayjs'
 import { z } from 'zod'
 
 import { getMarketChartRange } from '../lib/asset/coingecko/api'
@@ -52,8 +52,8 @@ export type GetHistoricalPricesOutput = {
 }
 
 export async function executeGetHistoricalPrices(input: GetHistoricalPricesInput): Promise<GetHistoricalPricesOutput> {
-  const startUnix = getUnixTime(parseISO(input.startDate))
-  const endUnix = input.endDate ? getUnixTime(parseISO(input.endDate)) : Math.floor(Date.now() / 1000)
+  const startUnix = dayjs(input.startDate).unix()
+  const endUnix = input.endDate ? dayjs(input.endDate).unix() : Math.floor(Date.now() / 1000)
 
   if (startUnix >= endUnix) {
     return { results: [{ error: 'startDate must be before endDate' }] }

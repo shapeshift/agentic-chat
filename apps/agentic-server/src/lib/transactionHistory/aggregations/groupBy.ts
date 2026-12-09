@@ -1,5 +1,6 @@
 import type { ParsedTransaction } from '@shapeshiftoss/types'
-import { format, fromUnixTime, startOfWeek } from 'date-fns'
+import dayjs from 'dayjs'
+import isoWeek from 'dayjs/plugin/isoWeek'
 
 import type { Dimension, TimeUnit } from './fieldTypes'
 import type { AggregationConfig, AggregationResult } from './types'
@@ -7,8 +8,10 @@ import { processGroupedResults } from './utils'
 
 type ExecuteAggregations = (txs: ParsedTransaction[], aggs: AggregationConfig[]) => Record<string, AggregationResult>
 
-function getWeekStart(date: Date): string {
-  return format(startOfWeek(date, { weekStartsOn: 1 }), 'yyyy-MM-dd')
+dayjs.extend(isoWeek)
+
+function getWeekStart(date: dayjs.Dayjs): string {
+  return date.startOf('isoWeek').format('YYYY-MM-DD')
 }
 
 export function groupBy(
@@ -48,21 +51,21 @@ export function groupByTime(
 
   const grouped = transactions.reduce(
     (acc, tx) => {
-      const date = fromUnixTime(tx.timestamp)
+      const date = dayjs.unix(tx.timestamp)
       let key: string = ''
 
       switch (unit) {
         case 'hour':
-          key = format(date, "yyyy-MM-dd'T'HH':00'")
+          key = date.format('YYYY-MM-DD[T]HH[:00]')
           break
         case 'day':
-          key = format(date, 'yyyy-MM-dd')
+          key = date.format('YYYY-MM-DD')
           break
         case 'week':
           key = getWeekStart(date)
           break
         case 'month':
-          key = format(date, 'yyyy-MM')
+          key = date.format('YYYY-MM')
           break
       }
 
