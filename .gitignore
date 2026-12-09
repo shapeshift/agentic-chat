@@ -22,6 +22,7 @@ apps/agentic-server/.env
 
 # caches
 .eslintcache
+*.tsbuildinfo
 **/.vite
 /coverage
 
