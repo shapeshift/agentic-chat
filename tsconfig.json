@@ -1,11 +1,7 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.node.json" },
-    { "path": "./packages/caip" },
-    { "path": "./packages/types" },
-    { "path": "./packages/utils" },
-    { "path": "./apps/agentic-server" },
-    { "path": "./apps/agentic-chat" }
-  ]
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "node_modules/.cache/tsc/root.tsbuildinfo"
+  },
+  "include": ["*.ts", ".railway/*.ts", "scripts", "apps/*/*.ts", "apps/*/*.mts", "apps/agentic-server/src", "packages/*/src"]
 }

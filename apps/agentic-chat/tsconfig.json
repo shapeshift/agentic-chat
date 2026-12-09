@@ -1,22 +1,11 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "moduleResolution": "Bundler",
-    "composite": true,
-    "incremental": true,
-    "rootDir": "src",
-    "outDir": "dist",
-    "tsBuildInfoFile": "./dist/tsconfig.tsbuildinfo",
-    "baseUrl": ".",
+    "jsx": "react-jsx",
+    "tsBuildInfoFile": "../../node_modules/.cache/tsc/chat.tsbuildinfo",
     "paths": {
-      "@/*": ["src/*"]
-    },
-    "types": ["node", "vite/client", "bun"]
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.json"],
-  "exclude": ["dist", "node_modules"],
-  "references": [
-    { "path": "../../packages/types" },
-    { "path": "../../packages/utils" }
-  ]
+  "include": ["src"]
 }

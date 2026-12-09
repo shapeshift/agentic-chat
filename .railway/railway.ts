@@ -48,6 +48,7 @@ export default defineRailway(ctx => {
   })
 
   return project('agentic-chat', {
+    // @ts-expect-error project() passes this through to Railway, but railway@3.20.3's types omit it
     variables: { managed: false },
     resources: [server, chat],
   })

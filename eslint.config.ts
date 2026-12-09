@@ -9,25 +9,14 @@ import reactHooksPlugin from 'eslint-plugin-react-hooks'
 
 export default [
   {
-    ignores: [
-      '**/dist/**',
-      '**/node_modules/**',
-      '**/*.d.ts',
-      '**/.mastra/**',
-      'scripts/**',
-      '**/tailwind.config.js',
-      '**/postcss.config.js',
-    ],
+    ignores: ['**/dist/**', '**/*.d.ts'],
   },
   {
     files: ['**/*.{mts,ts,tsx}'],
     languageOptions: {
       parser: typescriptParser,
       parserOptions: {
-        projectService: {
-          allowDefaultProject: ['.railway/*.ts'],
-          defaultProject: 'tsconfig.node.json',
-        },
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -39,7 +28,8 @@ export default [
     settings: {
       'import/resolver': {
         typescript: {
-          project: ['./tsconfig.node.json', './apps/*/tsconfig.json', './packages/*/tsconfig.json'],
+          project: ['./tsconfig.json', './apps/agentic-chat/tsconfig.json'],
+          noWarnOnMultipleProjects: true,
         },
       },
     },
@@ -126,15 +116,11 @@ export default [
   {
     files: ['**/__tests__/**/*.ts', '**/*.test.ts', '**/*.spec.ts'],
     rules: {
-      'import/no-unresolved': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',
       '@typescript-eslint/no-unsafe-return': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/require-await': 'off',
     },
-  },
-  {
-    ignores: ['packages/utils/src/__tests__/**'],
   },
 ]
