@@ -56,13 +56,14 @@
     "prettier": "^3.5.3",
     "railway": "3.20.3",
     "typescript": "^5.8.3",
-    "vite": "7.3.7"
+    "vite": "7.3.8"
   },
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "overrides": {
+    "katex": "0.18.10",
     "@solana/web3.js": "1.98.1"
   },
   "packageManager": "bun@1.4.4"
